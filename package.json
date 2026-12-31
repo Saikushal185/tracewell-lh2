@@ -1,7 +1,7 @@
 {
   "name": "lh2-intelligence",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tracewell — company intelligence and evidence-based workflow fit assessment",
   "scripts": {
     "test": "tsx --test tests/*.test.ts",
     "dev": "tsx watch src/server.ts",
@@ -34,5 +34,5 @@
     "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
-  "private": "true"
+  "private": true
 }

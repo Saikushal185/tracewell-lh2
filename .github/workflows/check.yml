@@ -21,6 +21,6 @@ jobs:
       - name: Smoke test the container
         run: |
           docker run -d --name app -p 4317:4317 -e MODE=demo tracewell
-          curl -fsS --retry 12 --retry-delay 2 --retry-connrefused http://127.0.0.1:4317/health
+          curl -fsS --retry 12 --retry-delay 2 --retry-all-errors http://127.0.0.1:4317/health || { docker logs app; exit 1; }
           curl -fsS http://127.0.0.1:4317/overview | grep -q 'Aster Health'
 
