@@ -37,18 +37,33 @@ export async function publicUrl(
   u.search = "";
   return u.href;
 }
+// The free Browser Run plan allows one browser launch every 20 seconds.
+// Scans run sequentially under the database lease.
+let nextLaunch = 0;
 export async function remote() {
-  return chromium.connectOverCDP(
+  const wait = nextLaunch - Date.now();
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  nextLaunch = Date.now() + 21000;
+  const browser = await chromium.connectOverCDP(
     "wss://api.cloudflare.com/client/v4/accounts/" +
       process.env.CF_ACCOUNT_ID +
       "/browser-run/devtools/browser",
     {
       headers: { Authorization: "Bearer " + process.env.CF_API_TOKEN },
-      timeout: 12000,
+      timeout: 30000,
     },
   );
+  nextLaunch = Date.now() + 21000;
+  return browser;
 }
-function snippet(text: string) {
+export function snippet(text: string) {
+  // Some sites return HTTP 200 while showing an error page.
+  if (
+    /that page does not exist|page (?:was )?not found|page (?:couldn.t|could not) be found|verify (that )?you.re human|human verification|complete the captcha|checking your browser|just a moment\.\.\./i.test(
+      text.slice(0, 2500),
+    )
+  )
+    return "";
   const lines = text
     .split(/\n+/)
     .map((s) => s.trim())
@@ -107,27 +122,31 @@ export async function collect(
     page.setDefaultTimeout(7000);
     const visit = async (target: string, label: string) => {
       const response = await page.goto(target, {
-        waitUntil: "domcontentloaded",
-        timeout: 8500,
+        waitUntil: "commit",
+        timeout: 12000,
       });
       if (!response?.ok()) return false;
+      // Read rendered content even if slow third-party scripts delay DOMContentLoaded.
+      await page
+        .waitForFunction(
+          () =>
+            document.readyState !== "loading" &&
+            document.body?.innerText.length > 250,
+          undefined,
+          { timeout: 4500 },
+        )
+        .catch(() => {});
       await page.waitForTimeout(650);
       const text = await page.locator("body").innerText({ timeout: 2500 });
-      if (
-        /verify (that )?you.re human|human verification|complete the captcha|checking your browser|just a moment\.\.\./i.test(
-          text,
-        )
-      )
-        return false;
       const excerpt = snippet(text);
-      if (excerpt)
-        signals.push({
-          id: "S" + (signals.length + 1),
-          url: await publicUrl(page.url()),
-          source: label,
-          excerpt,
-          method: "browser",
-        });
+      if (!excerpt) return false;
+      signals.push({
+        id: "S" + (signals.length + 1),
+        url: await publicUrl(page.url()),
+        source: label,
+        excerpt,
+        method: "browser",
+      });
       return true;
     };
     if (await visit(url, "Company website")) {

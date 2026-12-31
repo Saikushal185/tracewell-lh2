@@ -50,7 +50,8 @@ export class Issue extends Error {
 }
 export const fingerprint = (r: Row) =>
   createHash("sha256")
-    .update(JSON.stringify([r.name.trim(), r.website.trim()]))
+    // Keep the previous evidence for audit but never reuse pre-validation error pages.
+    .update(JSON.stringify(["rendered-v2", r.name.trim(), r.website.trim()]))
     .digest("hex");
 export function validateVerdict(value: unknown, signals: Signal[]): Verdict {
   const v = schema.parse(value);

@@ -10,7 +10,20 @@ import {
   type Verdict,
 } from "../src/model.js";
 import { processRun } from "../src/pipeline.js";
-import { publicUrl } from "../src/sources.js";
+import { publicUrl, snippet } from "../src/sources.js";
+
+test("ignore soft 404 and verification pages even with long footer text", () => {
+  const text = "Operations staff manually verify invoices before each payout.";
+  assert.equal(
+    snippet(
+      "That page does not exist. It may have moved or changed address.\n" +
+        text,
+    ),
+    "",
+  );
+  assert.equal(snippet("Checking your browser\n" + text), "");
+  assert.equal(snippet(text), text);
+});
 
 const signals: Signal[] = [
   {
