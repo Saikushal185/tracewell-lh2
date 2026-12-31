@@ -9,7 +9,9 @@
     "start": "node dist/server.js",
     "check": "tsc --noEmit",
     "lint": "tsc --noEmit && prettier --check src public/*.js public/*.css tests scripts",
-    "test:ui": "node tests/dashboard.mjs"
+    "test:ui": "node tests/dashboard.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs"
   },
   "keywords": [],
   "type": "module",
