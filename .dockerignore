@@ -1,0 +1,11 @@
+*
+!package.json
+!package-lock.json
+!schema.sql
+!supabase.crt
+!tsconfig.json
+!src/
+!src/**
+!public/
+!public/**
+

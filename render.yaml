@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tracewell-lh2
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: MODE
+        value: live
+      - key: SHEET_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REVIEW_CODE
+        sync: false
+      - key: SCHEDULE_TOKEN
+        sync: false
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+

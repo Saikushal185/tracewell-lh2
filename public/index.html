@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Companies · Tracewell</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Review the evidence and follow-up questions behind each company assessment."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <a href="#companies" class="brand"
+          ><img src="/mark.svg" width="34" height="34" alt="" />Tracewell</a
+        >
+        <nav>
+          <a href="#companies" id="companiesNav"
+            ><i data-icon="grid"></i>Companies</a
+          ><a href="#history" id="historyNav"
+            ><i data-icon="history"></i>Run history</a
+          >
+        </nav>
+        <div class="right">
+          <span id="mode" class="mode">Connecting</span
+          ><button class="plain" aria-label="Help and privacy" id="help">
+            <i data-icon="help"></i></button
+          ><button class="avatar" id="account" aria-label="Workspace settings">
+            <i data-icon="user"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <h1>Company intelligence</h1>
+          <p id="last" aria-live="polite">Loading workspace…</p>
+        </div>
+        <div class="actions">
+          <button id="sheet">
+            <i data-icon="sheet"></i><span>Open sheet</span
+            ><i data-icon="external"></i></button
+          ><button id="run" class="primary">
+            <i data-icon="play"></i><span>Run now</span>
+          </button>
+        </div>
+      </section>
+      <div id="alert" role="status" hidden></div>
+      <section id="overview" hidden>
+        <div id="metrics"></div>
+        <div class="panel">
+          <div class="toolbar">
+            <h2>Companies <span id="count"></span></h2>
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search companies…"
+                aria-label="Search companies"
+            /></label>
+            <label class="filter"
+              ><i data-icon="filter"></i
+              ><select id="fit" aria-label="Filter by fit">
+                <option value="">All verdicts</option>
+                <option>Fit</option>
+                <option>Possible fit</option>
+                <option>Not a fit</option>
+                <option>Insufficient evidence</option>
+                <option>Pending</option></select
+              ><i data-icon="down"></i
+            ></label>
+          </div>
+          <div id="results"></div>
+          <div id="foot"></div>
+        </div>
+      </section>
+      <section id="history" class="panel" hidden></section>
+      <section id="login" class="panel" hidden>
+        <img src="/mark.svg" width="50" alt="" />
+        <h2>Reviewer access</h2>
+        <p>
+          Enter the code provided with the submission to view company evidence
+          and run a scan.
+        </p>
+        <form>
+          <input
+            type="password"
+            autocomplete="current-password"
+            required
+            aria-label="Reviewer code"
+            placeholder="Reviewer code"
+          /><button class="primary">Open workspace</button>
+        </form>
+      </section>
+      <footer>
+        <span>Tracewell</span
+        ><button id="privacy" class="plain">How it works &amp; privacy</button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="dialogTop">
+        <h2 id="dialogTitle">Details</h2>
+        <button class="plain" aria-label="Close" id="close">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>

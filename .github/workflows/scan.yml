@@ -1,0 +1,23 @@
+name: Scheduled integration scan
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deployed-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    if: vars.APP_URL != ''
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start and verify the deployed pipeline
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          SCHEDULE_TOKEN: ${{ secrets.SCHEDULE_TOKEN }}
+        run: node scripts/scan.mjs
+
