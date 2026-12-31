@@ -1,4 +1,5 @@
-import { GoogleAuth } from "google-auth-library";
+import { JWT } from "google-auth-library";
+import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { fingerprint, Issue, type Sheet, type Row } from "./model.js";
@@ -28,13 +29,29 @@ export function parseRows(values: string[][]) {
   });
   return { rows, updates };
 }
-export function googleSheet(): Sheet {
-  const auth = new GoogleAuth({
+export function sheetClient() {
+  const raw =
+    process.env.GOOGLE_SERVICE_ACCOUNT_JSON ||
+    readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS!, "utf8");
+  let account;
+  try {
+    account = JSON.parse(raw);
+    if (
+      account.type !== "service_account" ||
+      !account.client_email ||
+      !account.private_key
+    )
+      throw Error();
+  } catch {
+    throw Error("Expected a Google service account JSON key.");
+  }
+  return new JWT({
+    email: account.client_email,
+    key: account.private_key,
     scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-    ...(process.env.GOOGLE_SERVICE_ACCOUNT_JSON
-      ? { credentials: JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON) }
-      : {}),
   });
+}
+export function googleSheet(auth = sheetClient()): Sheet {
   const base =
     "https://sheets.googleapis.com/v4/spreadsheets/" +
     process.env.SHEET_ID +

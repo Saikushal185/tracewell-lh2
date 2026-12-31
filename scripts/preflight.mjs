@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { database } from "../dist/db.js";
-import { GoogleAuth } from "google-auth-library";
+import { sheetClient } from "../dist/sheet.js";
 import { remote } from "../dist/sources.js";
 const env = process.env;
 async function check(name, required, probe) {
@@ -38,12 +38,7 @@ await check(
       : "GOOGLE_APPLICATION_CREDENTIALS",
   ],
   async () => {
-    const auth = new GoogleAuth({
-      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-      ...(env.GOOGLE_SERVICE_ACCOUNT_JSON
-        ? { credentials: JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) }
-        : {}),
-    });
+    const auth = sheetClient();
     const r = await auth.request({
       url:
         "https://sheets.googleapis.com/v4/spreadsheets/" +
