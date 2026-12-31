@@ -76,7 +76,7 @@ Company	Website	Status	Fit	Confidence	Reasoning	Evidence	Follow-up question	Last
 | GOOGLE_SERVICE_ACCOUNT_JSON | Alternative to the path. Store the JSON as a single secret on Render. |
 | DATABASE_URL | Restricted PostgreSQL login with a URL-encoded password. |
 | GEMINI_API_KEY, GEMINI_MODEL | [Google AI Studio](https://aistudio.google.com/api-keys) key and a structured-output model. Default is `gemini-3.1-flash-lite`. |
-| CF_ACCOUNT_ID, CF_API_TOKEN | Cloudflare account and a scoped token with Browser Rendering edit access for [Playwright over CDP](https://developers.cloudflare.com/browser-run/cdp/playwright/). |
+| CF_ACCOUNT_ID, CF_API_TOKEN | Cloudflare account and a scoped token with **Browser Run – Edit** access for [Playwright over CDP](https://developers.cloudflare.com/browser-run/cdp/playwright/). |
 | REVIEW_CODE | Random code of at least 12 characters shared privately with the reviewer. |
 | SCHEDULE_TOKEN | Separate random secret of at least 24 characters. Never put it in frontend code. |
 

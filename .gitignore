@@ -3,6 +3,11 @@ dist/
 data/
 .env*
 !.env.example
+# Service account downloads can have arbitrary project-generated names.
+/*.json
+!/package.json
+!/package-lock.json
+!/tsconfig.json
 *.pem
 *.key
 *credentials*.json
